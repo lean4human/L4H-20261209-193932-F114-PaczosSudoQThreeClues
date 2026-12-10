@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193932-F114-PaczosSudoQThreeClues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that no $4\\times4$ quantum Sudoku puzzle with at most three clues has a unique completion up to phase in each cell. This is equivalent to the three-clue formulation in Conjecture 14. If a puzzle with fewer than three clues had a unique completion, adding entries from that completion as clues until there were three would preserve uniqueness.",
+          "title": "Paczos et al.’s Conjecture 14 on three clues in 4 × 4 quantum Sudoku (SudoQ)",
+          "value": "Together with the four-clue construction in Theorem 13, the lower bound determines the minimum number of clues for unique solvability."
+        },
+        "zh": {
+          "statement": "证明至多给出三条线索时，$4\\times4$ 量子数独不可能在逐格相位等价的意义下唯一补全。这与猜想 14 中恰好三条线索的表述等价。若少于三条线索的题有唯一补全，从该补全中选取条目作为新线索，补足到三条后仍保持唯一性。",
+          "title": "Paczos 等人关于 4 × 4 量子数独（SudoQ）三条线索的猜想 14",
+          "value": "这个下界与定理 13 给出的四条线索构造一起，确定了唯一可解所需的最少线索数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jerzy Paczos",
+          "Marcin Wierzbiński",
+          "Grzegorz Rajchel-Mieldzioć",
+          "Adam Burchardt",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section III.A, p. 4, Conjecture 14. The grid and solvability conventions are in Definitions 7–10 on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Paczos and coauthors gave a uniquely solvable four-clue grid in Theorem 13, eq. (10), using the cardinality-16 construction of Example 12. Appendix D proves the four-clue construction.",
+        "revision": "1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
+        "sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a"
+      },
+      "state": "preparing",
+      "target_digest": "75753c45d80834b2269d9a01c8468f6b2e2c5df7e9a6f99898b1c633a5d008e8"
+    }
+  }
 }
