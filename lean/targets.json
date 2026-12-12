@@ -24,6 +24,30 @@
           "value": "这个下界与定理 13 给出的四条线索构造一起，确定了唯一可解所需的最少线索数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero, one, two and three clues are allowed. Inconsistent clues fail the existence condition. A unique completion with fewer than three clues would provide entries for the added clues.",
+        "correspondence": {
+          "conclusion": "No such clue data have a completion whose ray at each position is shared by every completion.",
+          "correspondence": "Four orthonormal vectors form a basis in dimension four. The coordinates specialize the source block formula and the phase equivalence implements its projective convention.",
+          "definitions": "The partial grid gives prescribed vectors. A completion retains them and has orthonormal bases in the rows, columns and blocks. Completions are compared up to individual phases.",
+          "hypotheses": "The data are a finite set of distinct clue cells and complex vector entries at those cells. The target bounds the clue count by three.",
+          "reviewer": "site-review-SIj5lwlARkTlCWLpMyfTif846MTQb4ZbO72iJ-UurZk",
+          "scope": "The target is the lower bound in Conjecture Fourteen. Theorem Thirteen gives the matching upper bound in the paper.",
+          "source_statement": "Conjecture Fourteen excludes uniquely solvable four-by-four quantum Sudoku puzzles with exactly three clues."
+        },
+        "dependencies": "The target uses Mathlib finite coordinates and orthonormal families, with local definitions of Sudoku, completion and uniqueness.",
+        "domains": "The board has two four-element index sets. Entries have four complex coordinates and each block and local coordinate is a pair of two-element labels.",
+        "evidence": {
+          "audit_sha256": "bfcd1947dd7cc641cd9afd7ff3e7c1b991c575618e94acd9bcdf6d31cb55d9f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e6ee13626ee4863004920fe7a15776266f3014873c3a9e36d32f8795f5bec68"
+        },
+        "nonvacuity": "The paper gives complete grids, so the premise can hold for consistent clue data obtained from a completed grid.",
+        "preparer": "site-publication-1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
+        "reviewer": "site-review-SIj5lwlARkTlCWLpMyfTif846MTQb4ZbO72iJ-UurZk",
+        "source_sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a",
+        "target_digest": "75753c45d80834b2269d9a01c8468f6b2e2c5df7e9a6f99898b1c633a5d008e8"
+      },
       "source": {
         "authors": [
           "Jerzy Paczos",
@@ -38,7 +62,7 @@
         "revision": "1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
         "sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75753c45d80834b2269d9a01c8468f6b2e2c5df7e9a6f99898b1c633a5d008e8"
     }
   }
