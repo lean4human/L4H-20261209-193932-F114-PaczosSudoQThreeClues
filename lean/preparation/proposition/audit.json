@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Division by two gives each row and column coordinate a unique quotient and remainder, including the outer edges.",
+      "clause": "grid-coordinates",
+      "conclusion": "Each output coordinate is twice the block coordinate plus the local coordinate, using zero-based indexing.",
+      "definitions": "The finite product equivalence combines a block label and a local label into one four-element coordinate.",
+      "dependencies": "The finite product equivalence in the target environment supplies block indexing for the Sudoku predicate.",
+      "hypotheses": "The block side is two. The coordinate map applies across the entire board and independently of clue data.",
+      "nonvacuity": "Four block labels with four local positions each give all sixteen cells through a bijective map.",
+      "quantifiers": "Both block labels and within-block labels independently range over ordered pairs of two coordinates.",
+      "scope_and_credit": "Section Four of the paper gives general block coordinates. Block side two gives the setting of Conjecture Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary rows and columns and all four corner blocks are subject to the same basis requirement.",
+      "clause": "orthonormal-bases",
+      "conclusion": "A four-element orthonormal family in complex dimension four is a basis, as required in every unit by the source.",
+      "definitions": "The entries are vectors in four-dimensional complex Euclidean space. The three kinds of orthonormality are simultaneous.",
+      "dependencies": "The block family uses the preceding coordinate map. Mathlib supplies the orthonormality and Euclidean space definitions.",
+      "hypotheses": "Each cell lies in a row, so the target enforces unit length at every cell as part of orthonormality.",
+      "nonvacuity": "The normalized vectors of Example Twelve provide a completed grid with all three orthonormality conditions.",
+      "quantifiers": "Every row, every column and every block is tested, with four entries in each of the indexed families.",
+      "scope_and_credit": "Definition Two supplies the row and column conditions. Definition Seven adds the disjoint-block conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty clue set the agreement condition is automatic. The condition has the same force at all board positions.",
+      "clause": "clues-and-completion",
+      "conclusion": "The completion condition retains clue vectors by literal equality and requires the remainder of the grid to satisfy the same basis constraints.",
+      "definitions": "The clue set contains distinct nonblank positions, and the vector assignment specifies the given entry at each such position.",
+      "dependencies": "This predicate uses the Sudoku predicate and finite-set membership. The assignment values outside the clue set have no effect.",
+      "hypotheses": "A completion must first satisfy all Sudoku constraints. A prescribed vector of nonunit length prevents completion.",
+      "nonvacuity": "Restricting an existing completed grid to any chosen clue set gives a witnessed instance of compatible clue data.",
+      "quantifiers": "For every cell in the finite clue set the completion agrees with the assigned vector at that cell.",
+      "scope_and_credit": "Definitions Eight and Nine specify blank entries and the existence of a completion of those entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inconsistent data fail existence. Changing only the phases of nonclue entries preserves the equivalence class.",
+      "clause": "uniqueness-up-to-phase",
+      "conclusion": "Unique solvability means existence and a single entrywise phase class of completions with the given clue values.",
+      "definitions": "Two normalized vectors lie on the same ray exactly when one is a scalar multiple of the other by a scalar of modulus one.",
+      "dependencies": "The predicate uses the local completion and phase relations. A scalar of modulus one has an inverse.",
+      "hypotheses": "The reference and comparison grids both complete the same clue data before the entrywise comparison is made.",
+      "nonvacuity": "Fixing all entries of the completed grid in Example Twelve gives an input that satisfies this uniqueness definition.",
+      "quantifiers": "There is a reference completion. Every other completion compares to it, with a phase allowed to depend on both cell indices.",
+      "scope_and_credit": "Definitions Nine and Ten distinguish existence and uniqueness. The projective setup in Section Four and Appendix D support the phase convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly three clues is the printed conjecture. A set of zero, one or two clues can be extended to three cells of the sixteen-cell grid.",
+      "clause": "three-clue-bound",
+      "conclusion": "The target rules out unique completion. Adding an entry from a purported unique completion preserves that witness and restricts the set of alternatives.",
+      "definitions": "The number of clues is the cardinality of the set of distinct prescribed positions. Uniqueness includes existence.",
+      "dependencies": "The target uses the local uniqueness definition. The four-clue construction separately supplies the upper bound for the minimum.",
+      "hypotheses": "The premise is the size threshold alone. Both solvable and unsolvable clue data are within its scope.",
+      "nonvacuity": "Restricting a completed grid yields solvable data for each clue count in the premise. Unsolvable data also exclude uniqueness.",
+      "quantifiers": "The target universally quantifies over clue sets and complex vector data. The numerical hypothesis covers zero through three clues.",
+      "scope_and_credit": "The five authors pose Conjecture Fourteen. Theorem Thirteen gives the upper bound and the fixed TrureTuring result proves the conjectured lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e6ee13626ee4863004920fe7a15776266f3014873c3a9e36d32f8795f5bec68",
+  "repository": "lean4human/L4H-20261209-193932-F114-PaczosSudoQThreeClues",
+  "reviewer_operation": "site-review-SIj5lwlARkTlCWLpMyfTif846MTQb4ZbO72iJ-UurZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Fourteen excludes unique completion for three clues in the four-by-four case. Definition Two and Definitions Seven through Ten supply the grid and completion rules. Section Four gives block coordinates and the projective context. Adding an entry from a putative unique completion retains that completion and only restricts alternatives. Iterating to three clues establishes equivalence with the target. Theorem Thirteen gives the matching upper bound as a separate result. Proposition Fifteen concerns the transfer of classical uniqueness to the quantum setting.",
+  "source_digest": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a",
+  "target_id": "proposition"
+}

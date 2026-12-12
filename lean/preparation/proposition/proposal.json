@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The grid has four rows, four columns and four disjoint $2\\times2$ blocks.",
+      "id": "grid-coordinates",
+      "lean_fragment": "def PaczosSudoQ.blockCell (b k : Fin 2 × Fin 2) : Fin 4 × Fin 4 :=\n  (finProdFinEquiv (b.1, k.1), finProdFinEquiv (b.2, k.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A completion retains each prescribed vector exactly and makes each row, column and block an orthonormal basis of $\\mathbb{C}^4$.",
+      "id": "orthonormal-bases",
+      "lean_fragment": "def PaczosSudoQ.IsSudoQ (G : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  (∀ i, Orthonormal ℂ (fun j => G i j)) ∧\n  (∀ j, Orthonormal ℂ (fun i => G i j)) ∧\n  (∀ b, Orthonormal ℂ (fun k => G (PaczosSudoQ.blockCell b k).1\n    (PaczosSudoQ.blockCell b k).2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A puzzle specifies a vector in $\\mathbb{C}^4$ at each clue cell. A completion retains each prescribed vector exactly",
+      "id": "clues-and-completion",
+      "lean_fragment": "def PaczosSudoQ.IsSolution (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4))\n    (G : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  PaczosSudoQ.IsSudoQ G ∧ ∀ c ∈ C, G c.1 c.2 = v c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A puzzle is uniquely solvable if it has a completion and every other completion agrees with it in each cell up to a complex scalar of modulus one, which may vary by cell.",
+      "id": "uniqueness-up-to-phase",
+      "lean_fragment": "def PaczosSudoQ.SameRays (G H : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  ∀ i j, ∃ z : ℂ, ‖z‖ = 1 ∧ H i j = z • G i j\n\ndef PaczosSudoQ.UniquelySolvable (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  ∃ G, PaczosSudoQ.IsSolution C v G ∧\n    ∀ H, PaczosSudoQ.IsSolution C v H → PaczosSudoQ.SameRays G H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that no $4\\times4$ quantum Sudoku puzzle with at most three clues has a unique completion up to phase in each cell. This is equivalent to the three-clue formulation in Conjecture 14. If a puzzle with fewer than three clues had a unique completion, adding entries from that completion as clues until there were three would preserve uniqueness.",
+      "id": "three-clue-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4)),\n    C.card ≤ 3 → ¬ PaczosSudoQ.UniquelySolvable C v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target rules out unique completion with at most three clues. Adding entries from a putative unique completion gives the equivalence with the formulation for exactly three clues.",
+      "credit": "Jerzy Paczos, Marcin Wierzbiński, Grzegorz Rajchel-Mieldzioć, Adam Burchardt and Karol Życzkowski proposed Conjecture Fourteen and gave the four-clue construction in Theorem Thirteen. TrureTuring later gave a Lean proof of the lower bound.",
+      "motivation": "The authors constructed a four by four quantum Sudoku puzzle with four clues and a unique completion. The conjecture asks whether four clues are also necessary when completions are compared up to a phase in each cell.",
+      "statement": "Prove that no $4\\times4$ quantum Sudoku puzzle with at most three clues has a unique completion up to phase in each cell. This is equivalent to the three-clue formulation in Conjecture 14. If a puzzle with fewer than three clues had a unique completion, adding entries from that completion as clues until there were three would preserve uniqueness.",
+      "title": "Paczos et al.’s Conjecture 14 on three clues in 4 × 4 quantum Sudoku (SudoQ)"
+    },
+    "zh": {
+      "contribution": "Lean 目标排除了至多给定三条线索时的唯一补全。若少于三条时已有唯一补全，从该补全选取新线索补到三条就会保持唯一性，因此两种表述等价。",
+      "credit": "Jerzy Paczos、Marcin Wierzbiński、Grzegorz Rajchel-Mieldzioć、Adam Burchardt 和 Karol Życzkowski 提出猜想十四，并在定理十三中给出四条线索的构造。TrureTuring 随后给出了该下界的 Lean 证明。",
+      "motivation": "论文作者构造了给定四条线索便可唯一补全的四行四列量子数独。这个猜想询问，在把逐格只差相位的补全视作同解时，四条线索是否也是必要的。",
+      "statement": "证明至多给出三条线索时，$4\\times4$ 量子数独不可能在逐格相位等价的意义下唯一补全。这与猜想 14 中恰好三条线索的表述等价。若少于三条线索的题有唯一补全，从该补全中选取条目作为新线索，补足到三条后仍保持唯一性。",
+      "title": "Paczos 等人关于 4 × 4 量子数独（SudoQ）三条线索的猜想 14"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193932-F114-PaczosSudoQThreeClues",
+  "review_scope": {
+    "boundary_cases": "Zero, one, two and three clues are allowed. Inconsistent clues fail the existence condition. A unique completion with fewer than three clues would provide entries for the added clues.",
+    "correspondence": {
+      "conclusion": "No such clue data have a completion whose ray at each position is shared by every completion.",
+      "correspondence": "Four orthonormal vectors form a basis in dimension four. The coordinates specialize the source block formula and the phase equivalence implements its projective convention.",
+      "definitions": "The partial grid gives prescribed vectors. A completion retains them and has orthonormal bases in the rows, columns and blocks. Completions are compared up to individual phases.",
+      "hypotheses": "The data are a finite set of distinct clue cells and complex vector entries at those cells. The target bounds the clue count by three.",
+      "reviewer": "site-review-SIj5lwlARkTlCWLpMyfTif846MTQb4ZbO72iJ-UurZk",
+      "scope": "The target is the lower bound in Conjecture Fourteen. Theorem Thirteen gives the matching upper bound in the paper.",
+      "source_statement": "Conjecture Fourteen excludes uniquely solvable four-by-four quantum Sudoku puzzles with exactly three clues."
+    },
+    "dependencies": "The target uses Mathlib finite coordinates and orthonormal families, with local definitions of Sudoku, completion and uniqueness.",
+    "domains": "The board has two four-element index sets. Entries have four complex coordinates and each block and local coordinate is a pair of two-element labels.",
+    "nonvacuity": "The paper gives complete grids, so the premise can hold for consistent clue data obtained from a completed grid.",
+    "preparer": "site-publication-1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
+    "reviewer": "site-review-SIj5lwlARkTlCWLpMyfTif846MTQb4ZbO72iJ-UurZk",
+    "source_sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a",
+    "target_digest": "75753c45d80834b2269d9a01c8468f6b2e2c5df7e9a6f99898b1c633a5d008e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jerzy Paczos",
+      "Marcin Wierzbiński",
+      "Grzegorz Rajchel-Mieldzioć",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section III.A, p. 4, Conjecture 14. The grid and solvability conventions are in Definitions 7–10 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Paczos and coauthors gave a uniquely solvable four-clue grid in Theorem 13, eq. (10), using the cardinality-16 construction of Example 12. Appendix D proves the four-clue construction.",
+    "revision": "1418954cc04bbe9d6c8ff703960ccf58c4d4ba0e",
+    "sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a"
+  },
+  "source_digest": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a",
+  "sources": {
+    "README.md": {
+      "sha256": "f4a820d02085fde533aba4523dd36a2e9cf92aac9b1b2c4c76c45e8759589e6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped ComplexConjugate InnerProductSpace\n\n/-- A cell of a 2 × 2 block, with zero-based block and within-block coordinates. -/\ndef PaczosSudoQ.blockCell (b k : Fin 2 × Fin 2) : Fin 4 × Fin 4 :=\n  (finProdFinEquiv (b.1, k.1), finProdFinEquiv (b.2, k.2))\n\n/-- Each row, column and block is an orthonormal basis of the four-dimensional space. -/\ndef PaczosSudoQ.IsSudoQ (G : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  (∀ i, Orthonormal ℂ (fun j => G i j)) ∧\n  (∀ j, Orthonormal ℂ (fun i => G i j)) ∧\n  (∀ b, Orthonormal ℂ (fun k => G (PaczosSudoQ.blockCell b k).1\n    (PaczosSudoQ.blockCell b k).2))\n\n/-- A completion agrees with the prescribed vectors on the clue cells. -/\ndef PaczosSudoQ.IsSolution (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4))\n    (G : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  PaczosSudoQ.IsSudoQ G ∧ ∀ c ∈ C, G c.1 c.2 = v c\n\n/-- Completions are compared entry by entry up to unit complex scalars. -/\ndef PaczosSudoQ.SameRays (G H : Fin 4 → Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  ∀ i j, ∃ z : ℂ, ‖z‖ = 1 ∧ H i j = z • G i j\n\ndef PaczosSudoQ.UniquelySolvable (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4)) : Prop :=\n  ∃ G, PaczosSudoQ.IsSolution C v G ∧\n    ∀ H, PaczosSudoQ.IsSolution C v H → PaczosSudoQ.SameRays G H\n\n/-- Paczos et al., Conjecture 14, in its equivalent at-most-three formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (C : Finset (Fin 4 × Fin 4))\n    (v : Fin 4 × Fin 4 → EuclideanSpace ℂ (Fin 4)),\n    C.card ≤ 3 → ¬ PaczosSudoQ.UniquelySolvable C v\n",
+    "state": "preparing",
+    "target_digest": "75753c45d80834b2269d9a01c8468f6b2e2c5df7e9a6f99898b1c633a5d008e8"
+  },
+  "target_id": "proposition"
+}
